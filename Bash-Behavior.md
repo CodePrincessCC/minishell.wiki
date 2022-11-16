@@ -1,6 +1,6 @@
 # What does bash do?
 
-Your MAC probably starts your shell zsh. This project requires your shell to mimic as if it was in bash. There are minimal differences, but it's best to test in bash always to ensure you've done this properly. In order to have a bash shell instead of a zsh shell you will need to simply type "bash". Then you will see it will say "bash" as your prompt. *Keep in mind one portion of the project is displaying a prompt, may I recommend "minishell"* 
+Your MAC probably starts your shell in zsh. This project requires your shell to mimic as if it was in bash. There are minimal differences, but it's best to test in bash always to ensure you've done this properly. In order to have a bash shell instead of a zsh shell you will need to simply type "bash". Then you will see it will say "bash" as your prompt. *Keep in mind one portion of the project is displaying a prompt, may I recommend "minishell"* 
 
 <img width="150" alt="Screen Shot 2022-11-16 at 11 55 40 AM" src="https://user-images.githubusercontent.com/74955476/202163926-abd5593a-1f29-41aa-a562-acee52d0c3d5.png">
 
@@ -176,6 +176,92 @@ _Visualization of the shell before attempting this test_
 
 <img width="512" alt="Screen Shot 2022-11-16 at 2 50 13 PM" src="https://user-images.githubusercontent.com/74955476/202198300-9e97277d-5522-4152-917e-5b94850c83b3.png">
 
-_Result, nothing will happen, note the bell next to the word "bash" in the window title has a bell next too it, showing that attempting to run cntrl-D is not possible_
+_Result, nothing will happen, note the bell next to the word "bash" in the window title has a bell next to it, showing that attempting to run cntrl-D is not possible_
 
+<img width="335" alt="Screen Shot 2022-11-16 at 2 54 56 PM" src="https://user-images.githubusercontent.com/74955476/202199152-f81a3e6f-2da4-47d7-b781-8eb92363d5fe.png">
 
+_Result is that nothing happens at all, not even the bell at the window title appears_
+
+### cntrl-C after running a command without arguments
+
+<img width="123" alt="Screen Shot 2022-11-16 at 2 56 10 PM" src="https://user-images.githubusercontent.com/74955476/202199507-a6757f2f-13ee-4f11-a5e0-e39772cb82bd.png">
+
+_Result is a visible command C, then a newline and new prompt_
+
+### cntrl-\ after running a command without arguments
+
+<img width="103" alt="Screen Shot 2022-11-16 at 2 57 31 PM" src="https://user-images.githubusercontent.com/74955476/202199815-15ba676e-c956-4eff-8724-86e293ae8da5.png">
+
+_Result is a visible cntrl-\ and an error code, along with a newline and a new prompt_
+
+### cntrl-D after running a command without arguments
+
+<img width="166" alt="Screen Shot 2022-11-16 at 2 59 19 PM" src="https://user-images.githubusercontent.com/74955476/202200272-06208a06-0bdd-4244-a8ba-3f9d11dc9877.png">
+
+_Result is that the hanging command is exited, but the bash shell is not exited (as it is when no command is given)_
+
+**Please note if there is a "crash" you will fail and if something doesn't behave properly you will be given an "incomplete"**
+
+## Double Quotes
+
+### Execute a simple command with arguments and use double quotes (include whitespaces)
+
+<img width="189" alt="Screen Shot 2022-11-16 at 3 02 58 PM" src="https://user-images.githubusercontent.com/74955476/202201001-431bcd0d-59dd-4a5a-9531-5830ef35d9da.png">
+
+_Result is that the cat command ran with double quotes around the argument does show the contents of the file_
+
+### Execute echo "cat test.txt" 
+
+<img width="237" alt="Screen Shot 2022-11-16 at 3 04 21 PM" src="https://user-images.githubusercontent.com/74955476/202201475-dd6c82df-2b5a-4f28-92b5-246bf6fe4280.png">
+
+_Returns the string within the double quotes, cat is considered a word, not a command, test.txt is also a word, not an argument_
+
+**Please note if there is a "crash" you will fail and if something doesn't behave properly you will be given an "incomplete"**
+
+## Single Quotes
+
+### Execute a command with single quotes as empty arguments
+
+<img width="209" alt="Screen Shot 2022-11-16 at 3 07 08 PM" src="https://user-images.githubusercontent.com/74955476/202202061-2d59713d-ae16-47b9-ad9a-822aee9ffdee.png">
+
+_Result is as if there was not a single quote in the command line, there was an empty line, newline, then a new prompt_
+
+<img width="233" alt="Screen Shot 2022-11-16 at 3 08 48 PM" src="https://user-images.githubusercontent.com/74955476/202202359-ae9c57de-3cab-4a36-a28f-9e97c3d79e8b.png">
+
+_Result is that the cat command reads the single quotes without arguments as a wrong file/directory_
+
+<img width="158" alt="Screen Shot 2022-11-16 at 3 10 30 PM" src="https://user-images.githubusercontent.com/74955476/202202741-9fab13b9-f581-4761-bc65-a7a9ba421146.png">
+
+_Cat ran without arguments or single quotes hangs, ended with control C_
+
+### Execute a command with single quotes and arguments within the quotes
+
+<img width="201" alt="Screen Shot 2022-11-16 at 3 11 27 PM" src="https://user-images.githubusercontent.com/74955476/202203000-6a39a828-6858-4d1b-9cfb-9663ecefa09f.png">
+
+_Returns the contents of the file, as it would without the single quotes_
+
+### Execute using whitespaces, pipes, redirection, and environment variable
+
+<img width="222" alt="Screen Shot 2022-11-16 at 3 12 54 PM" src="https://user-images.githubusercontent.com/74955476/202203310-edaae671-3d0e-47e9-be29-08e48ca10025.png">
+
+_Returns the string within the single quotes, cat is considered a word, not a command, test.txt is also a word, not an argument_
+
+<img width="217" alt="Screen Shot 2022-11-16 at 3 15 35 PM" src="https://user-images.githubusercontent.com/74955476/202203895-90226d20-68d9-4444-99ec-3f5a96c30bfb.png">
+
+_Result is that whatever is within the single quote is treated as a string when using echo_
+
+<img width="395" alt="Screen Shot 2022-11-16 at 3 16 50 PM" src="https://user-images.githubusercontent.com/74955476/202204249-612c95c5-3e0b-4ea7-b8af-052499c2a767.png">
+
+_Result is as if there are no single quotes_
+
+### Echo '$USER' 
+
+<img width="206" alt="Screen Shot 2022-11-16 at 3 18 01 PM" src="https://user-images.githubusercontent.com/74955476/202204498-cd5a1cfb-2990-4679-bd21-99b2b088136e.png">
+
+_Result is treated as a string, returns $USER_
+
+## ENV
+
+<img width="644" alt="Screen Shot 2022-11-16 at 3 21 42 PM" src="https://user-images.githubusercontent.com/74955476/202205419-bf043efa-64cf-4e66-9e7a-cff7051bf7c9.png">
+
+_Result is the current environment variables_

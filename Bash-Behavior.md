@@ -262,6 +262,40 @@ _Result is treated as a string, returns $USER_
 
 ## ENV
 
+### type env in the command line
+
 <img width="644" alt="Screen Shot 2022-11-16 at 3 21 42 PM" src="https://user-images.githubusercontent.com/74955476/202205419-bf043efa-64cf-4e66-9e7a-cff7051bf7c9.png">
 
 _Result is the current environment variables_
+
+
+
+
+## Redirection
+
+### Execute commands with the redirections < and/or > 
+
+<img width="249" alt="Screen Shot 2022-11-17 at 1 25 55 PM" src="https://user-images.githubusercontent.com/74955476/202445988-2a02bb37-24c1-42e0-b249-778ae44343f4.png">
+
+_Result was that the redirection took the information within the file, and created the new file name that I had named "test1.txt". This is confirmed when I can the new file, it now exists, and has the same information as the original file._
+
+<img width="258" alt="Screen Shot 2022-11-17 at 1 32 39 PM" src="https://user-images.githubusercontent.com/74955476/202447353-a73cb359-1e78-404e-8281-36a5fd66021d.png">
+
+_Result when trying to redirect from a file that is the input and the output (same file). This will erase what is in the file and then return, but there is nothing so the prompt just returns._
+
+<img width="338" alt="Screen Shot 2022-11-17 at 1 36 11 PM" src="https://user-images.githubusercontent.com/74955476/202448197-9218b798-ea99-4a50-bd9d-b4b00e2f993b.png">
+
+_Result is that when redirecting from one file to another and back to the first file it will be blank, as it opens the output file first, which is also the input file, resulting in the input file being wiped again._
+
+<img width="249" alt="Screen Shot 2022-11-17 at 1 39 58 PM" src="https://user-images.githubusercontent.com/74955476/202448939-08aa0fca-7941-4eb8-88bd-d8c987d69826.png">
+
+_Result without the cat command is that the redirection still needs a command._
+
+<img width="262" alt="Screen Shot 2022-11-17 at 1 41 25 PM" src="https://user-images.githubusercontent.com/74955476/202449226-393b2d29-d626-4951-9aad-611d05056f79.png">
+
+_Result with the redirection in the opposite way is that it writes from the last file to the first/next file and then executes the command of cat_
+
+<img width="265" alt="Screen Shot 2022-11-17 at 1 53 51 PM" src="https://user-images.githubusercontent.com/74955476/202451859-53b3f4fd-763d-4d38-84e7-c4639cfaeccd.png">
+
+_Result of a << redirect, which opens heredoc. The input after the redirect is the end word. Heredoc opens and then you can type whatever you want for however long you want, but once you type the end "word" heredoc closes. Neither file is changed._
+
